@@ -1,0 +1,21 @@
+# .gitpod.yml
+image:
+  # Use the official Node.js Gitpod image
+  node: 20
+
+tasks:
+  - name: Install dependencies
+    command: |
+      npm install
+      npx playwright install chromium
+
+  - name: Run tests
+    command: npx playwright test --reporter=html
+
+ports:
+  - port: 9323
+    onOpen: open-preview  # Opens Playwright HTML report preview
+
+vscode:
+  extensions:
+    - ms-playwright.playwright  # Playwright VS Code extension for QA
